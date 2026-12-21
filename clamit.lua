@@ -793,7 +793,16 @@ function process_zone() -- For use in the main loop, to check for zone changes, 
 		local this_player = GetPlayerEntity(); -- We need the player entity to be able to check for being at Purgonorgo Island, and it's also useable as a loading check.
 		if (this_player ~= nil) then
 			-- If the login process hasn't completed, try and complete it now. (Every login counts as a zone load, but not every zone load is a login).
-			if (not clamit.userstate.logged_in) then process_login(); end
+			if (not clamit.userstate.logged_in) then
+				process_login();
+				if (clamit.userstate.logged_in) then
+					if (clamit.userdata.bucket.active) then
+						-- Logged in with an active bucket, assume a crash, which means items are lost...
+						add_message("Logged in with an active bucket. Items have been lost from the bucket.");
+						zone_bucket(true);
+					end
+				end
+			end
 			-- Since we have the player entity, we'll update the userstate with the race_id
 			clamit.userstate.race_id = this_player.Race;
 			-- Now we check the zone
@@ -855,7 +864,7 @@ function zone_bucket(is_logout) -- Call this when logging out or changing zone f
 	if (clamit.userstate.left_purgo or is_logout) then
 		if (clamit.userdata.bucket.active) then
 			if (clamit.userdata.bucket.items_count > 0 or clamit.tracking.items_waiting) then
-				add_message("You left Purgonorgo Island, all items in your bucket or still waiting to be claimed have been lost!",true);
+				add_message("You left Purgonorgo Island, logged out or had a game crash. All items in your bucket or still waiting to be claimed have been lost!",true);
 				-- Convert bucket items into lost items statistics. Can't do anything about items waiting at the NPC unfortunately.
 				process_break(true);
 			end
@@ -4195,9 +4204,12 @@ function render_bucket()
 						show_item_tooltip(clamit.userdata.bucket.break_item);
 						imgui.SameLine();
 						imgui.Text("broke your bucket!");
-						imgui.Text("It was worth");
+						imgui.Text("  It was worth");
 						imgui.SameLine();
-						imgui.TextColored(value_color(clamit.userdata.bucket.break_value),format_int(clamit.userdata.bucket.break_value).."g");
+						imgui.TextColored(bucket_value_color(clamit.userdata.bucket.break_value),format_int(clamit.userdata.bucket.break_value).."g");
+						if (imgui.IsItemHovered()) then
+							imgui.SetTooltip("(Does not account for bucket cost).");
+						end
 						imgui.SameLine(0,0);
 						imgui.Text("!");
 					end
