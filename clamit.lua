@@ -21,7 +21,7 @@
 
 addon.name      = 'clamit';
 addon.author    = 'DieselPowerXIV';
-addon.version   = '2.0-Pre';
+addon.version   = '2.0-Pre3';
 addon.desc      = 'Another (over-engineered) Clamming tracker.';
 addon.link      = 'https://github.com/DieselPowerXIV/clamit';
 
@@ -744,6 +744,8 @@ end
 
 -- Login/out functions for keeping track of current character, and saving/loading their data.
 function process_logout()
+	-- End the session if we need to
+	if (clamit.settings.general.end_session_leave[1] and clamit.userdata.session.start_time > 0) then clear_session(); end
 	-- Logging out or zoning loses anything in the bucket or waiting to be collected from the NPC
 	zone_bucket(true);
 	-- Save settings and userdata.
