@@ -7,3 +7,9 @@ Make sure to download the release zip for the included images and sounds.
 V2.0-Pre3:
 Many background updates and fixes to make it much more stable.
 Preliminary upgrades for the new HorizonXI clamming changes.
+
+
+
+To install, copy the 'clamit' folder from the archive to your addons folder.
+You can find the addons folder from the launcher by going to 'extensions' up the top,
+then clicking the 'open folder' button at the top of the addons section.
