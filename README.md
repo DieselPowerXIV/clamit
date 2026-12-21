@@ -11,5 +11,5 @@ Preliminary upgrades for the new HorizonXI clamming changes.
 
 
 To install, copy the 'clamit' folder from the archive to your addons folder.
-You can find the addons folder from the launcher by going to 'extensions' up the top,
+For HorizonXI you can find the addons folder from the launcher by going to 'extensions' at the top left,
 then clicking the 'open folder' button at the top of the addons section.
