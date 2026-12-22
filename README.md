@@ -3,6 +3,8 @@ Clamit is an Ashita addon for tracking your clamming results in FFXI.
 It is tuned for HorizonXi at this time.
 
 Make sure to download the release zip for the included images and sounds.
+(Once you have those from the v2 releases, you can just update the 2 lua files.
+ If that changes it'll be said here).
 
 V2.0-Pre3:
 Many background updates and fixes to make it much more stable.
